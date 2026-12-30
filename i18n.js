@@ -11,7 +11,7 @@ window.TR=s=>s;
 <li><b>Find games on sale</b><br>Filter by genre or store, and sort by popularity, release date, discount or price.</li>
 <li><b>Claim free giveaways</b><br>These games are free for a limited time. Tap one under "Giveaways" to open the page where you can claim it. You need an account at that store.</li>
 <li><b>Find free-to-play games</b><br>Check "Show free-to-play games" under "All". Some of them have in-game purchases.</li>
-<li><b>Adult games are hidden</b><br>Games centered on sexual content are hidden at first. If you are 18 or older, you can show them with "Show adult games". They are detected automatically, so there may be mistakes. Games rated 18+ for violence and the like are not hidden.</li>
+<li><b>Adult games</b><br>Games centered on sexual content are not listed. They are detected automatically, so there may be mistakes. Games rated 18+ for violence and the like are listed.</li>
 <li><b>Search by nickname</b><br>Short names such as "FF7" work too.</li>
 <li><b>Get sale alerts</b><br>Open a game and tap ☆ to add it to your wishlist. You will be told when a sale starts, and when the price drops below its previous lowest.</li>
 <li><b>Change the look</b><br>Choose large, medium or small cards. Tap the sun or moon at the top right to switch between day and night.</li>
@@ -47,19 +47,18 @@ window.TR=s=>s;
     '各ストアの人気ランキングを合わせた順です。':"Based on each store's popularity ranking combined.",
     'この条件に合うゲームはありません。':'No games match these filters.','絞り込みを解除':'Clear filters','全作品を読み込んでいます…':'Loading all games…','いま無料になっているゲームは見つかりませんでした。':'No giveaways right now.','次の無料ゲーム':'Coming up free','価格のデータがまだありません。':'No price data yet.',
     '気になるゲームを開いて ☆ を押すと、ここに並びます。':'Open a game you like and tap ☆ to add it here.','セールになったときにお知らせします。':"You'll be told when it goes on sale.",'価格を調べています…':'Checking prices…','Steamのほかの作品も調べています…':'Searching more Steam games…',
-    '無料ゲームを表示':'Show free-to-play games','体験版・アプリを表示':'Show demos and apps','成人向けも表示':'Show adult games','海外ストアも含める':'Include overseas stores','中古も最安に含める':'Include used copies',
+    '無料ゲームを表示':'Show free-to-play games','体験版・アプリを表示':'Show demos and apps','成人向けの作品は掲載していません。':'Adult games are not listed.','海外ストアも含める':'Include overseas stores','中古も最安に含める':'Include used copies',
     'ウィッシュリストのゲームがセールになりました':'Games on your wishlist are on sale','ウィッシュリストのゲームが安くなりました':'Prices dropped on your wishlist','ウィッシュリストを開く':'Open wishlist','新しいセールあり':'New sale',
     'ウィッシュリストのゲームがセールになると、ここを開いたときにお知らせします。iPhoneでは、ホーム画面に追加すると端末の通知も使えます。':"You'll see a notice here when a game on your wishlist goes on sale. On iPhone, add this site to your Home Screen to use device notifications.",
     'セールの開始は、ここを開いたときにお知らせします。端末の通知を使うには、ブラウザの設定でこのサイトの通知を許可してください。':'New sales are shown when you open this site. To use device notifications, allow them for this site in your browser settings.',
     'ウィッシュリストのゲームがセールになったら、端末の通知でお知らせします。':'Get a device notification when a game on your wishlist goes on sale.','通知をオンにする':'Turn on notifications','通知をオフにする':'Turn off notifications','通知はオンです。':'Notifications are on. ',
     '閉じている間も、1日1回ほど自動で確認します。':'Prices are checked about once a day, even while the site is closed.',
     'いまは、このページを開いたときに確認します。ホーム画面に追加すると、AndroidのChromeなどでは、閉じている間も1日1回ほど確認してお知らせします。':'For now, prices are checked when you open this page. If you add it to your Home Screen, Chrome on Android and some other browsers also check about once a day while it is closed.',
-    '性的な内容の作品も表示します。18歳以上ですか？':'This shows games with sexual content. Are you 18 or older?','昼（明るい表示）に切り替える':'Switch to day (light)','夜（暗い表示）に切り替える':'Switch to night (dark)',
+    '昼（明るい表示）に切り替える':'Switch to day (light)','夜（暗い表示）に切り替える':'Switch to night (dark)',
     'データを読み込めませんでした。時間をおいて開き直してください。':"Couldn't load the data. Please try again later.",'Webサービス by Yahoo! JAPAN':'Web Services by Yahoo! JAPAN'};
   // 数や名前が入る文。上から順に全部あてる
   const R=[
     [/^「([\s\S]*)」で(\d+)件見つかりました$/,(_,q,n)=>n+(n==='1'?' result':' results')+' for "'+q+'"'],
-    [/^成人向けの([\d,]+)件を隠しています。$/,'$1 adult games hidden.'],
     [/^(.+)の([\d,]+)商品を、同じゲームは1枚にまとめて([\d,]+)本表示しています$/,'Showing $3 games ($2 products) from $1. Editions of the same game share one card.'],
     [/^(.+)の人気順です。$/,'Sorted by popularity on $1.'],
     [/^(.+)をすべて見る$/,(_,a)=>'See all: '+tr(a)],
