@@ -200,6 +200,7 @@ s{color:var(--sub)}
 .panel .note{margin:8px 0 0;font-size:12px}
 .find{margin:8px 0 0;line-height:2;font-size:13px}
 main>.find{margin-top:20px;text-align:center}
+.ad{display:inline-block;margin-left:4px;line-height:1.5;white-space:nowrap;padding:0 4px;border:1px solid var(--border);border-radius:3px;font-size:11px;color:var(--sub)}
 /* カードの大きさ（大・中・小） */
 main[data-size="l"]{--col:280px}
 main[data-size="s"]{--col:100px}
@@ -318,9 +319,10 @@ footer p{margin:0 0 8px}
   <p>データ: <a href="https://www.cheapshark.com/">CheapShark</a>・<a href="https://www.gamerpower.com/">GamerPower</a>・Steam・GOG・Epic Games Store・itch.io・Nintendo Store・PlayStation Store・Xbox・<a href="https://www.exchangerate-api.com">ExchangeRate-API</a>。各社とは関係のない個人のツールです。</p>
   <p><a href="https://0021ohfuchi.github.io/privacy.html">プライバシーポリシー</a></p>
   </div>
+  <p id="affNote" hidden><span>「広告」と付いたリンクはアフィリエイト広告です。購入されると、このサイトに報酬が入ることがあります。価格の順番や最安の表示には影響しません。</span> <span id="affAmazon" hidden>Amazonのアソシエイトとして、GamePriceCheckerは適格販売により収入を得ています。</span></p>
   <p id="credit" hidden></p>
 </div></footer>
-<script src="i18n.js?v=3"></script><!-- 英語の文。変更したら v を変える -->
+<script src="i18n.js?v=4"></script><!-- 英語の文。変更したら v を変える -->
 <script src="aliases.js"></script>
 <script src="fun.js" defer></script>
 <script id="embedded" type="application/json"></script>
@@ -780,10 +782,15 @@ footer p{margin:0 0 8px}
   }
 
   // パッケージ版は各ショップの検索へのリンクも出す（Amazon は価格の自動収集が規約で禁止されているため、リンクだけ）
+  // アフィリエイト。空欄の店は、報酬のない普通のリンクのまま。値はページに公開されるもので、秘密の情報ではない
+  // amazon = アソシエイト ID（xxxx-22）。rakuten・yahoo = 管理画面で作ったリンクのうち、行き先の URL の直前まで（…?pc= / …&vc_url=）
+  // GOG や Green Man Gaming など CheapShark が価格を調べている店には使わない（CheapShark の API の利用条件）
+  const AFF={amazon:'',rakuten:'',yahoo:''};
+  const affUrl=(s,u)=>!AFF[s]?u:s==='amazon'?u+'&tag='+encodeURIComponent(AFF[s]):AFF[s]+encodeURIComponent(u);
   function finder(name){
-    const q=encodeURIComponent(plain(name).replace(/\//g,' ').trim()), a=(u,t)=>'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>';
-    return '<p class="find">パッケージ版を探す: '+[a('https://www.amazon.co.jp/s?k='+q,'Amazon'),a('https://search.rakuten.co.jp/search/mall/'+q+'/?sid=332322','ゲオ（楽天市場店）'),
-      a('https://search.rakuten.co.jp/search/mall/'+q+'/','楽天市場'),a('https://shopping.yahoo.co.jp/search?p='+q,'Yahoo!ショッピング')].join(' ・ ')+'</p>';
+    const q=encodeURIComponent(plain(name).replace(/\//g,' ').trim()), a=(s,u,t)=>'<a href="'+esc(affUrl(s,u))+'" target="_blank" rel="'+(AFF[s]?'sponsored ':'')+'noopener">'+t+'</a>'+(AFF[s]?'<small class="ad">広告</small>':'');
+    return '<p class="find">パッケージ版を探す: '+[a('amazon','https://www.amazon.co.jp/s?k='+q,'Amazon'),a('rakuten','https://search.rakuten.co.jp/search/mall/'+q+'/?sid=332322','ゲオ（楽天市場店）'),
+      a('rakuten','https://search.rakuten.co.jp/search/mall/'+q+'/','楽天市場'),a('yahoo','https://shopping.yahoo.co.jp/search?p='+q,'Yahoo!ショッピング')].join(' ・ ')+'</p>';
   }
 
   // ---------- 画面 ----------
@@ -1160,6 +1167,7 @@ footer p{margin:0 0 8px}
       u.textContent=date(data.updated,true).replace(' JST','')+' 更新'+(age>12?'（'+Math.floor(age)+'時間前。自動更新が止まっている可能性があります）':'');
       u.classList.toggle('old',age>12);
     }catch(e){$('updated').textContent='データを読み込めませんでした。時間をおいて開き直してください。';}
+    $('affNote').hidden=!Object.values(AFF).some(Boolean); $('affAmazon').hidden=!AFF.amazon;
     // 使っている API のクレジット（各社の利用条件）
     const pk=data.pk||[], c=[];
     if(pk.includes('yahoo')) c.push('<!-- Begin Yahoo! JAPAN Web Services Attribution Snippet --><span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span><!-- End Yahoo! JAPAN Web Services Attribution Snippet -->');

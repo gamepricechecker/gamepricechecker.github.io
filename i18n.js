@@ -38,6 +38,8 @@ window.TR=s=>s;
     '新着':'New','キー配布・条件あり':'Key giveaway, conditions apply','終了日の記載なし':'No end date given','セール開始':'Sale started','最低価格を更新':'New lowest price','ここが最安':'Cheapest here','最安':'Lowest:',
     '説明を読み込んでいます…':'Loading description…','説明を読み込めませんでした。':"Couldn't load the description.",'説明はまだ登録されていません。各ストアのページで確認できます。':'No description yet. See the store page.',
     'いまは作品一覧にないため、最後に確認したときの価格です。':'This game is no longer in the list, so this is the last price we saw.','価格比較':'Price comparison','過去の最安価格':'Lowest recorded prices','調べています…':'Checking…','価格グラフ':'Price history',
+    '広告':'Ad','「広告」と付いたリンクはアフィリエイト広告です。購入されると、このサイトに報酬が入ることがあります。価格の順番や最安の表示には影響しません。':'Links marked "Ad" are affiliate links. This site may earn a commission if you buy through them. They do not affect price order or which price is shown as lowest.',
+    'Amazonのアソシエイトとして、GamePriceCheckerは適格販売により収入を得ています。':'As an Amazon Associate, GamePriceChecker earns from qualifying purchases.',
     'パッケージ版を探す:':'Find a physical copy:','ゲオ（楽天市場店）':'GEO (Rakuten)','楽天市場':'Rakuten','Yahoo!ショッピング':'Yahoo! Shopping',
     '終了が近い順':'Ending soonest','配布が新しい順':'Newest giveaway','通常価格が高い順':'Highest regular price','人気順':'Popularity','新しい順':'Release date','割引率が高い順':'Biggest discount','安い順':'Lowest price','追加した順':'Date added','一致した順':'Best match','ジャンルごと':'By genre','ストアごと':'By store',
     'カードの大きさ':'Card size','大':'L','中':'M','小':'S','ジャンル':'Genre','ストア':'Store','並び順':'Sort by',
