@@ -290,7 +290,7 @@ footer p{margin:0 0 8px}
   <p>PC・Switch・PlayStation・Xboxのゲームの価格を集めて、どこで買うのが安いかを比べられるサイトです。</p>
   <ul>
     <li><b>価格比較</b><br>ゲームを押すと、説明、各ストアの価格が出ます。ストアを押すと、そのページが開きます。</li>
-    <li><b>セール中のゲームを探す</b><br>ジャンルやストアで絞り込み、人気・新しさ・割引率・安さの順に並べ替えられます。</li>
+    <li><b>セール中のゲームを探す</b><br>ジャンルやストアで絞り込み、注目・新しさ・割引率・安さの順に並べ替えられます。</li>
     <li><b>無料で配布中のゲームを受け取る</b><br>期間限定で無料になっているゲームです。「無料配布中」でゲームを押すと、受け取りページを開けます。受け取るには各ストアのアカウントが必要です。</li>
     <li><b>もともと無料のゲームを探す</b><br>「すべて」で「無料ゲームを表示」にチェックを入れると、いつでも無料で遊べるゲームも並びます。ゲーム内で課金があるものも含みます。</li>
     <li><b>成人向けの作品</b><br>性的な内容が中心の作品は掲載していません。題名などから自動で見分けているので、もれや、まちがって外れるものがあります。暴力表現などで18歳以上対象の作品は掲載しています。</li>
@@ -322,7 +322,7 @@ footer p{margin:0 0 8px}
   <p id="affNote" hidden><span>「広告」と付いたリンクはアフィリエイト広告です。購入されると、このサイトに報酬が入ることがあります。価格の順番や最安の表示には影響しません。</span> <span id="affAmazon" hidden>Amazonのアソシエイトとして、GamePriceCheckerは適格販売により収入を得ています。</span></p>
   <p id="credit" hidden></p>
 </div></footer>
-<script src="i18n.js?v=4"></script><!-- 英語の文。変更したら v を変える -->
+<script src="i18n.js?v=5"></script><!-- 英語の文。変更したら v を変える -->
 <script src="aliases.js"></script>
 <script src="fun.js" defer></script>
 <script id="embedded" type="application/json"></script>
@@ -480,7 +480,7 @@ footer p{margin:0 0 8px}
       const ids=new Set(data.games.flatMap(keys)), urls=new Set(data.games.flatMap(g=>g.offers.map(o=>o.u)));   // 機種違いをまとめた作品は番号を1つしか持たないので、リンク先でも見分ける
       const byApp=new Map(), byId=new Map(); data.games.forEach(g=>{if(g.app) byApp.set(g.app,g); if(g.id) byId.set(String(g.id),g);});
       const known=new Map(); data.games.forEach(g=>{keys(g).forEach(x=>known.set(x,g)); g.offers.forEach(o=>known.set(o.u,g));});
-      // 各ストアの人気の順位・発売日・評価を覚える（同じストアに版違いがあるときは、上の順位・早い発売日・数の多い評価）
+      // 各ストアの注目の順位・発売日・評価を覚える（同じストアに版違いがあるときは、上の順位・早い発売日・数の多い評価）
       const learn=(g,k,i,n)=>{
         const rk=g.rk||(g.rk={}), dy=g.dy||(g.dy={}), rv=g.rv||(g.rv={});
         if(rk[k]==null||n<rk[k]) rk[k]=n;
@@ -552,7 +552,7 @@ footer p{margin:0 0 8px}
     }).catch(()=>{overWait=null;}));
   }
 
-  // 人気順で3000本より後ろの作品の画像は別のファイルにあるので、画面に出す分だけ読んで入れる
+  // 注目順で3000本より後ろの作品の画像は別のファイルにあるので、画面に出す分だけ読んで入れる
   function lateImages(){
     items.forEach(x=>{
       const g=x.g; if(!g||g.img||!g.im) return;
@@ -808,8 +808,8 @@ footer p{margin:0 0 8px}
   const mainGenre=x=>{const n=gnOf(x); return n?GENRES.findIndex((_,i)=>n>>i&1):99;};
   const mainStore=x=>x.f?storeOf(x.f):storeOf(best(x.g));
   const rankStore=s=>(STORES.indexOf(s)+99)%99;
-  // 人気: いちばん順位の高いストアを主に、ほかのストアでも人気なら少し上げる。ストアを選んでいるときは、そのストアの順位だけ
-  const KEY={'Steam':'pc','Nintendo Store':'ns','PlayStation Store':'ps','Xbox':'xb','GOG':'gog','Epic Games':'ep','itch.io':'it'}, WEIGHT={gog:.35,ep:.1,it:.1};   // 規模の小さい GOG・itch.io と、人気順がわからない Epic（Steam の評価の数の順）は控えめに数える
+  // 注目: いちばん順位の高いストアを主に、ほかのストアでも注目なら少し上げる。ストアを選んでいるときは、そのストアの順位だけ
+  const KEY={'Steam':'pc','Nintendo Store':'ns','PlayStation Store':'ps','Xbox':'xb','GOG':'gog','Epic Games':'ep','itch.io':'it'}, WEIGHT={gog:.35,ep:.1,it:.1};   // 規模の小さい GOG・itch.io と、注目順がわからない Epic（Steam の評価の数の順）は控えめに数える
   const popular=g=>{const r=g.rk||{}, k=KEY[store]; if(k) return r[k]==null?0:1/(r[k]+8); const v=Object.keys(r).map(k=>(WEIGHT[k]||1)/(r[k]+8)).sort((a,b)=>b-a); return v.length?v[0]+.25*v.slice(1).reduce((a,b)=>a+b,0):0;};
   const today=()=>Math.floor((now()+9*3600)/86400);
   const release=g=>{const d=g.dy||{}, k=KEY[store], v=(k?[k]:Object.keys(d)).filter(x=>d[x]).map(x=>[d[x],x]).sort((a,b)=>a[0]-b[0])[0]; return v?{d:v[0],k:v[1]}:null;};
@@ -817,10 +817,10 @@ footer p{margin:0 0 8px}
   const many=n=>EN?n.toLocaleString('en-US',{notation:'compact'}):n>=1e4?num(n/1e4)+'万件':num(n)+'件';
   const SORTS={
     free:[['end','終了が近い順'],['new','配布が新しい順'],['yen','通常価格が高い順']],
-    deals:[['pop','人気順'],['rel','新しい順'],['off','割引率が高い順'],['low','安い順']],
-    all:[['pop','人気順'],['rel','新しい順'],['off','割引率が高い順'],['low','安い順']],
+    deals:[['pop','注目順'],['rel','新しい順'],['off','割引率が高い順'],['low','安い順']],
+    all:[['pop','注目順'],['rel','新しい順'],['off','割引率が高い順'],['low','安い順']],
     watch:[['add','追加した順'],['rel','新しい順'],['off','割引率が高い順'],['low','安い順']],
-    search:[['hit','一致した順'],['pop','人気順'],['rel','新しい順'],['off','割引率が高い順'],['low','安い順']]};
+    search:[['hit','一致した順'],['pop','注目順'],['rel','新しい順'],['off','割引率が高い順'],['low','安い順']]};
   const BY=[['genre','ジャンルごと'],['store','ストアごと']];
   // 並べ替えに使う値（小さいほど先）。作品が多いので、先に1回だけ計算する
   const VAL={off:x=>-off(best(x.g)),low:x=>best(x.g).p,pop:x=>-popular(x.g),rel:x=>{const r=release(x.g); return !r?1e7:r.d>today()?1e6+r.d:-r.d-popular(x.g);},new:x=>-(x.f.since||0),yen:x=>-(x.f.yen||0),genre:mainGenre,store:x=>rankStore(mainStore(x))};
@@ -834,7 +834,7 @@ footer p{margin:0 0 8px}
     const inS=all.filter(inStore), gs=GENRES.map((n,i)=>[i,n,inS.filter(x=>gnOf(x)>>i&1).length]).filter(x=>x[2]||String(x[0])===genre), so=sorts[tab];
     return '<div class="tools"><label class="f'+(genre!==''?' on':'')+'">ジャンル<select id="genre">'+opt('','すべて',genre==='')+gs.map(x=>opt(x[0],x[1]+'（'+num(x[2])+'）',String(x[0])===genre)).join('')+'</select></label>'+
       '<label class="f'+(store?' on':'')+'">ストア<select id="store">'+opt('','すべて',!store)+st.map(s=>opt(s,s+'（'+num(cnt[s]||0)+'）',s===store)).join('')+'</select></label>'+
-      '<label class="f">並び順<select id="sort">'+SORTS[tab].concat(BY).map(o=>opt(o[0],o[1],o[0]===so)).join('')+'</select></label>'+sizeBox()+(checks||'')+'</div>'+(store&&tab!=='free'&&cnt[store]?'<p class="note">'+esc(store)+'の'+num(cnt[store])+'商品を、同じゲームは1枚にまとめて'+num(inS.filter(inGenre).length)+'本表示しています</p>':'')+(so==='rel'?'<p class="note">'+(all.some(x=>release(x.g))?'':cat.length?'発売日のデータを集めているところです。そろうまでは順番が変わりません。':'')+'発売日が新しい順です。発売前の作品は最後に並びます。Switchの発売日は推定です。</p>':so==='pop'?'<p class="note">'+(store==='Epic Games'?'Epic Gamesは人気順を公開していないので、同じゲームのSteamでの評価の件数が多い順です。':KEY[store]?esc(store)+'の人気順です。':'各ストアの人気ランキングを合わせた順です。')+'</p>':'');
+      '<label class="f">並び順<select id="sort">'+SORTS[tab].concat(BY).map(o=>opt(o[0],o[1],o[0]===so)).join('')+'</select></label>'+sizeBox()+(checks||'')+'</div>'+(store&&tab!=='free'&&cnt[store]?'<p class="note">'+esc(store)+'の'+num(cnt[store])+'商品を、同じゲームは1枚にまとめて'+num(inS.filter(inGenre).length)+'本表示しています</p>':'')+(so==='rel'?'<p class="note">'+(all.some(x=>release(x.g))?'':cat.length?'発売日のデータを集めているところです。そろうまでは順番が変わりません。':'')+'発売日が新しい順です。発売前の作品は最後に並びます。Switchの発売日は推定です。</p>':so==='pop'?'<p class="note">'+(store==='Epic Games'?'Epic Gamesは注目順を公開していないので、同じゲームのSteamでの評価の件数が多い順です。':KEY[store]?esc(store)+'の注目順です。':'各ストアの注目ランキングを合わせた順です。')+'</p>':'');
   }
   // 下まで来たら続きを足す。開いている作品や見ている位置はそのまま
   let feed=[];
@@ -933,7 +933,7 @@ footer p{margin:0 0 8px}
     const whole=sk(q), pick=()=>{
       const hit=(L,f)=>L.map(g=>{const v=f(g); return [v&&[g.title,g.en,g.ja].some(t=>t&&sk(t)===whole)?v+.5:v,g];})      // 題名がそのままのものは前に
         .filter(x=>x[0]);
-      // 正式名で一致したものを先に、その中ではセール中・人気順
+      // 正式名で一致したものを先に、その中ではセール中・注目順
       return hit(data.games,g=>Math.max(match(skey(g.title)),match(skey(g.ja)),match(skey(g.en)))).concat(hit(cat,g=>g.ov&&!abroad?0:match(g.k))).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
     };
     await loadCatalog(); if(me!==seq) return;
